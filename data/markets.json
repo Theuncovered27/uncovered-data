@@ -1,0 +1,105 @@
+{
+ "updated": "2026-12-30T19:43Z",
+ "series": {
+  "us10y": {
+   "label": "US 10-year Treasury yield",
+   "value": 5.04,
+   "date": "2026-12-28",
+   "unit": "pct",
+   "freq": "daily",
+   "change": null,
+   "source": "Federal Reserve",
+   "id": "DGS10"
+  },
+  "fed_hi": {
+   "label": "Federal funds target, upper",
+   "value": 4.25,
+   "date": "2026-12-30",
+   "unit": "pct",
+   "freq": "daily",
+   "change": null,
+   "source": "Federal Reserve",
+   "id": "DFEDTARU"
+  },
+  "fed_lo": {
+   "label": "Federal funds target, lower",
+   "value": 4.0,
+   "date": "2026-12-30",
+   "unit": "pct",
+   "freq": "daily",
+   "change": null,
+   "source": "Federal Reserve",
+   "id": "DFEDTARL"
+  },
+  "usd": {
+   "label": "US dollar index (broad)",
+   "value": 125.3748,
+   "date": "2026-12-24",
+   "unit": "idx",
+   "freq": "daily",
+   "change": null,
+   "source": "Federal Reserve",
+   "id": "DTWEXBGS"
+  },
+  "brent": {
+   "label": "Brent crude oil",
+   "value": 88.09,
+   "date": "2026-12-29",
+   "unit": "usd",
+   "freq": "daily",
+   "change": null,
+   "source": "US Energy Information Administration",
+   "id": "DCOILBRENTEU"
+  },
+  "copper": {
+   "label": "Copper",
+   "value": 13108.5581,
+   "date": "2026-11-01",
+   "unit": "usd",
+   "freq": "monthly",
+   "change": null,
+   "source": "International Monetary Fund",
+   "id": "PCOPPUSDM"
+  },
+  "vix": {
+   "label": "Market volatility (VIX)",
+   "value": 15.55,
+   "date": "2026-12-29",
+   "unit": "idx",
+   "freq": "daily",
+   "change": null,
+   "source": "Cboe",
+   "id": "VIXCLS"
+  },
+  "cadusd": {
+   "label": "Canadian dollars per US dollar",
+   "value": 1.4339,
+   "date": "2026-12-24",
+   "unit": "fx",
+   "freq": "daily",
+   "change": null,
+   "source": "Federal Reserve",
+   "id": "DEXCAUS"
+  },
+  "us_ip": {
+   "label": "US industrial production",
+   "value": 1.841,
+   "date": "2026-11-01",
+   "unit": "pct",
+   "freq": "monthly",
+   "change": "yoy",
+   "source": "Federal Reserve",
+   "id": "INDPRO"
+  },
+  "steel": {
+   "label": "US iron and steel prices",
+   "value": 29.7207,
+   "date": "2026-11-01",
+   "unit": "pct",
+   "freq": "monthly",
+   "change": "yoy",
+   "source": "US Bureau of Labor Statistics",
+   "id": "WPU101"
+  }
+ }
+}
