@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T13:51Z",
+ "updated": "2026-12-31T15:03Z",
  "series": {
   "us10y": {
    "label": "US 10-year Treasury yield",
-   "value": 5.04,
-   "date": "2026-12-28",
+   "value": 5.07,
+   "date": "2026-12-29",
    "unit": "pct",
    "freq": "daily",
    "change": null,
@@ -14,7 +14,7 @@
   "fed_hi": {
    "label": "Federal funds target, upper",
    "value": 4.25,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "unit": "pct",
    "freq": "daily",
    "change": null,
@@ -24,7 +24,7 @@
   "fed_lo": {
    "label": "Federal funds target, lower",
    "value": 4.0,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "unit": "pct",
    "freq": "daily",
    "change": null,
@@ -63,8 +63,8 @@
   },
   "vix": {
    "label": "Market volatility (VIX)",
-   "value": 15.55,
-   "date": "2026-12-29",
+   "value": 16.82,
+   "date": "2026-12-30",
    "unit": "idx",
    "freq": "daily",
    "change": null,
