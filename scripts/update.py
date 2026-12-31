@@ -4,10 +4,11 @@ Runs once a day on GitHub Actions. Reads public series from FRED
 (Federal Reserve Bank of St. Louis) and writes data/markets.json, which
 the website reads in the visitor's browser.
 
-To add an indicator, add one entry to SERIES. No API key is needed.
-If a source cannot be reached, the last good value is kept.
+Uses the official FRED API with the key stored in the GitHub secret FRED_API_KEY
+(the public CSV download is used only if no key is set). To add an indicator,
+add one entry to SERIES. If a source cannot be reached, the last good value is kept.
 """
-import csv, io, json, os, sys, time, urllib.request
+import csv, io, json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "markets.json")
@@ -32,26 +33,46 @@ SERIES = {
 }
 
 
+API = "https://api.stlouisfed.org/fred/series/observations"
+KEY = os.environ.get("FRED_API_KEY", "").strip()
+
+
+def _get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "uncovered-data/1.1 (+https://uncoveredresearch.com)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read().decode("utf-8")
+
+
 def fetch(series_id):
+    """Return [(date, value), ...] oldest first. Uses the official FRED API when a key is set."""
     last = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            req = urllib.request.Request(FRED + series_id, headers={"User-Agent": "uncovered-data/1.0"})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                text = r.read().decode("utf-8")
             rows = []
-            for row in csv.reader(io.StringIO(text)):
-                if len(row) < 2 or row[0] in ("DATE", "observation_date"):
-                    continue
-                try:
-                    rows.append((row[0], float(row[1])))
-                except ValueError:
-                    continue  # missing value, shown as "."
+            if KEY:
+                q = urllib.parse.urlencode({"series_id": series_id, "api_key": KEY, "file_type": "json",
+                                            "sort_order": "desc", "limit": 450})
+                data = json.loads(_get(f"{API}?{q}"))
+                for o in data.get("observations", []):
+                    try:
+                        rows.append((o["date"], float(o["value"])))
+                    except (ValueError, KeyError):
+                        continue  # missing value, shown as "."
+                rows.reverse()
+            else:
+                for row in csv.reader(io.StringIO(_get(FRED + series_id))):
+                    if len(row) < 2 or row[0] in ("DATE", "observation_date"):
+                        continue
+                    try:
+                        rows.append((row[0], float(row[1])))
+                    except ValueError:
+                        continue
             if rows:
                 return rows
-        except Exception as e:  # network or parsing problem: retry
+            last = "no observations returned"
+        except Exception as e:  # network or parsing problem: retry once
             last = e
-            time.sleep(5 * (attempt + 1))
+            time.sleep(3)
     raise RuntimeError(f"{series_id}: {last}")
 
 
@@ -85,11 +106,11 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "series": out}, f, indent=1)
-    print(f"{len(out)} series written; {len(failed)} failed")
+    print(f"{'FRED API' if KEY else 'public CSV'}: {len(out) - len(failed)} updated, {len(failed)} failed")
     for line in failed:
         print("  failed", line)
-    if not out:
-        sys.exit(1)
+    if len(failed) == len(SERIES):
+        sys.exit(1)  # nothing updated: mark the run as failed so it shows up red
 
 
 if __name__ == "__main__":
