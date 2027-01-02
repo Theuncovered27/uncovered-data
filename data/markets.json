@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:25Z",
+ "updated": "2027-01-02T13:15Z",
  "series": {
   "us10y": {
    "label": "US 10-year Treasury yield",
@@ -14,7 +14,7 @@
   "fed_hi": {
    "label": "Federal funds target, upper",
    "value": 4.25,
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "unit": "pct",
    "freq": "daily",
    "change": null,
@@ -24,7 +24,7 @@
   "fed_lo": {
    "label": "Federal funds target, lower",
    "value": 4.0,
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "unit": "pct",
    "freq": "daily",
    "change": null,
